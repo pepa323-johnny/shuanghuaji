@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双花记 - 酒店客房鲜花服务</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; color:#3a3528; background:#fdfaf6; }
+
+  .nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; mix-blend-mode:difference; }
+  .nav a { color:#fff; text-decoration:none; font-size:13px; letter-spacing:3px; font-weight:300; }
+  .nav .logo { font-family:'Noto Serif SC',serif; font-size:20px; letter-spacing:6px; }
+
+  .hero { height:100vh; display:flex; align-items:center; justify-content:center; padding:80px 60px; position:relative; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background:linear-gradient(160deg, #f2e0d0 0%, #e8c8b0 30%, #d4a888 55%, #c08878 80%, #8b5a48 100%); }
+  .hero-bg::before { content:''; position:absolute; inset:0; background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs><filter id="fb1"><feGaussianBlur stdDeviation="50"/></filter><filter id="fb2"><feGaussianBlur stdDeviation="70"/></filter><filter id="fb3"><feGaussianBlur stdDeviation="35"/></filter></defs><ellipse cx="250" cy="150" rx="140" ry="100"  filter="url(%23fb2)"/><ellipse cx="300" cy="130" rx="80" ry="60"  filter="url(%23fb3)"/><ellipse cx="1100" cy="130" rx="160" ry="110"  filter="url(%23fb2)"/><ellipse cx="1200" cy="110" rx="90" ry="65"  filter="url(%23fb3)"/><ellipse cx="550" cy="280" rx="150" ry="100"  filter="url(%23fb2)"/><ellipse cx="580" cy="260" rx="85" ry="60"  filter="url(%23fb3)"/><ellipse cx="900" cy="200" rx="130" ry="90"  filter="url(%23fb2)"/><ellipse cx="350" cy="400" rx="180" ry="120"  filter="url(%23fb1)"/><ellipse cx="1100" cy="420" rx="200" ry="130"  filter="url(%23fb1)"/><ellipse cx="700" cy="500" rx="250" ry="160"  filter="url(%23fb1)"/>'); background-size:cover; background-position:center; }
+  .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 35%, rgba(80,40,30,0.55) 100%); z-index:1; }
+  .hero-content { position:relative; z-index:2; display:flex; justify-content:center; align-items:center; gap:80px; width:100%; max-width:1100px; }
+  .hero-left { text-align:center; flex-shrink:0; }
+  .hero-right { max-width:380px; opacity:0; animation:slideRight 1.5s ease-out 1.2s forwards; color:rgba(255,255,255,0.85); font-size:14px; line-height:2.2; border-left:1px solid rgba(255,255,255,0.2); padding-left:50px; }
+  @keyframes slideRight { 0%{opacity:0;transform:translateX(20px)}100%{opacity:1;transform:translateX(0)} }
+  @keyframes fadeIn { 0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)} }
+  .hero-right .hr-label { font-size:10px; letter-spacing:4px; color:rgba(255,255,255,0.5); text-transform:uppercase; margin-bottom:15px; }
+  .hero-right .hr-name { font-family:'Noto Serif SC',serif; font-size:20px; color:#fff; letter-spacing:2px; margin-bottom:15px; }
+  .hero-right .hr-text { font-size:13px; color:rgba(255,255,255,0.7); line-height:2.2; }
+  .hero-right .hr-line { width:30px; height:1px; background:rgba(255,255,255,0.3); margin:20px 0; }
+  @media(max-width:768px){ .hero-content{flex-direction:column;gap:40px} .hero-right{border-left:none;padding-left:0;text-align:center;max-width:280px} }
+  .hero h1 { font-family:'Noto Serif SC',serif; font-size:64px; font-weight:300; color:#fff; letter-spacing:12px; line-height:1.2; margin-bottom:20px; display:flex; justify-content:center; gap:0; }
+  .hero h1 .char { display:inline-block; opacity:0; animation:slideIn 0.7s ease-out forwards; }
+  .hero h1 .char:nth-child(1){ animation-delay:0.15s; }
+  .hero h1 .char:nth-child(2){ animation-delay:0.35s; }
+  .hero h1 .char:nth-child(3){ animation-delay:0.55s; }
+  @keyframes slideIn { 0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:translateX(0)} }
+  .hero .sub { font-size:16px; color:rgba(255,255,255,0.8); letter-spacing:4px; font-weight:300; opacity:0; animation:fadeUp 0.8s ease-out 0.8s forwards; }
+  @keyframes fadeUp { 0%{opacity:0;transform:translateY(15px)}100%{opacity:1;transform:translateY(0)} }
+
+  .section { padding:100px 60px; }
+  .section-inner { max-width:1100px; margin:0 auto; }
+  .section-label { font-size:16px; letter-spacing:6px; color:#b8956a; text-transform:uppercase; margin-bottom:20px; font-weight:500; }
+  .section-title { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:300; letter-spacing:4px; margin-bottom:40px; color:#5a4e3e; }
+
+  /* ===== 四张展示 ===== */
+  .showcase-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+  .showcase-item { position:relative; aspect-ratio:3/4; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; }
+  
+  
+  
+  
+  .showcase-item .idx { display:none; }
+  .showcase-item .zh { font-family:'Noto Serif SC',serif; font-size:26px; color:#fff; letter-spacing:4px; margin-bottom:4px; position:relative; z-index:2; text-shadow:0 1px 6px rgba(0,0,0,0.5); }
+  .showcase-item .en { font-size:10px; color:rgba(255,255,255,0.7); letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; position:relative; z-index:2; }
+  .showcase-item .desc-text { font-size:12px; color:rgba(255,255,255,0.85); line-height:1.8; position:relative; z-index:2; text-shadow:0 1px 4px rgba(0,0,0,0.5); }
+  .showcase-item .tag { display:inline-block; margin-top:10px; margin-bottom:25px; font-size:10px; letter-spacing:2px; color:rgba(255,255,255,0.9); border:1px solid rgba(255,255,255,0.4); padding:4px 14px; border-radius:20px; position:relative; z-index:2; text-shadow:0 1px 3px rgba(0,0,0,0.5); }
+  .showcase-svg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .showcase-overlay { position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55) 100%); z-index:1; pointer-events:none; }
+
+  /* ===== 两栏 ===== */
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .split .illust { display:flex; align-items:center; justify-content:center; padding:0; }
+  .split .illust img, .split .illust svg { width:100%; max-width:100%; }
+  .split.reverse { direction:rtl; }
+  .split.reverse .split-text { direction:ltr; }
+  .split-text h3 { font-family:'Noto Serif SC',serif; font-size:26px; font-weight:300; letter-spacing:3px; margin-bottom:30px; color:#2c2418; }
+  .split-text p { font-size:14px; color:#7a7060; line-height:2.2; margin-bottom:16px; }
+  .illust { display:flex; align-items:center; justify-content:center; padding:20px; }
+
+  /* ===== 私人定制 ===== */
+  .vase-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:30px; }
+  .vase-card { text-align:center; }
+  .vase-card .vase-svg { width:100%; max-width:240px; margin:0 auto 12px; border-radius:8px; aspect-ratio:4/5; object-fit:cover; }
+  .vase-card .name { font-family:'Noto Serif SC',serif; font-size:18px; letter-spacing:3px; color:#2c2418; font-weight:500; }
+  .vase-card .desc { font-size:12px; color:#7a6a5a; margin-top:6px; letter-spacing:2px; }
+
+  /* ===== 服务流程 ===== */
+  .case-grid { display:flex; flex-direction:column; gap:30px; max-width:1000px; margin:0 auto; }
+  .case-row { display:flex; gap:30px; align-items:center; }
+  .case-pair { flex:1; text-align:center; }
+  .case-pair .case-label { font-size:11px; letter-spacing:3px; color:#b8956a; text-transform:uppercase; margin-bottom:12px; }
+  .case-pair .case-img { width:100%; height:200px; background:linear-gradient(135deg,#f5ede0,#e8d8c4); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#b8956a; font-size:14px; letter-spacing:2px; margin-bottom:10px; }
+  .case-pair .case-tag { font-size:12px; color:#8a7a6a; letter-spacing:1px; }
+  .case-arrow { font-size:28px; color:#b8956a; font-weight:300; padding:0 10px; }
+  @media(max-width:768px){ .case-grid{gap:15px} .case-row{flex-direction:column;gap:0} .case-arrow{transform:rotate(90deg)} .case-pair .case-img{height:150px} }
+
+  .flow-row { display:flex; justify-content:center; align-items:flex-start; gap:60px; flex-wrap:wrap; }
+  .flow-step { text-align:center; width:150px; }
+  .flow-step .num { font-family:'Noto Serif SC',serif; font-size:48px; color:#c8b898; margin-bottom:12px; font-weight:300; }
+  .flow-step .txt { font-size:14px; color:#5a4e3e; line-height:2; letter-spacing:1px; font-weight:400; }
+
+  .price { text-align:center; padding:60px; border:2px solid #c8b898; max-width:450px; margin:0 auto; background:#fff; }
+  .price .big { font-family:'Noto Serif SC',serif; font-size:64px; font-weight:300; color:#2c2418; letter-spacing:2px; }
+  .price .unit { font-size:15px; color:#8a7a6a; letter-spacing:2px; }
+  .price .note { font-size:12px; color:#8a7a6a; margin-top:18px; letter-spacing:1px; }
+
+
+  .contact { background:#2c2418; color:#c4b8a2; padding:100px 60px; text-align:center; }
+  .contact h2 { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:300; letter-spacing:6px; color:#e8ddd0; margin-bottom:20px; }
+  .contact p { font-size:13px; letter-spacing:2px; margin-bottom:8px; color:#b0a390; }
+  .contact .phone { font-size:20px; color:#d4c4a8; letter-spacing:4px; margin:25px 0; font-weight:300; }
+  .contact .footer-tag { font-size:11px; color:#8a7e6e; letter-spacing:3px; margin-top:50px; }
+
+  @media(max-width:768px){
+    .nav{padding:15px 20px}
+    .hero{height:80vh;padding:60px 25px}
+    .hero h1{font-size:36px;letter-spacing:6px}
+    .section{padding:60px 25px}
+    .section-title{font-size:24px}
+    .showcase-grid{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr;gap:40px}
+    .split.reverse{direction:ltr}
+    .vase-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+    .flow-row{gap:25px}
+    .flow-step{width:90px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav"><span class="logo">双花记</span><a href="#contact">联系</a></nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <h1><span class="char">双</span><span class="char">花</span><span class="char">记</span></h1>
+      <p class="sub">每周两次，一束花在等你。</p>
+    </div>
+    <div class="hero-right">
+      <p class="hr-label">关于我们</p>
+      <p class="hr-name">一对夫妻</p>
+      <p class="hr-text">相伴而行，凌晨出发，目标斗南——只为一束露水鲜花。<br><br>擦净桌面，修剪花枝，还您动人一角。<br><br>花来，花到——您无需操心。<br><br>花插好，门带上，我们安静离开。</p>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 四张展示 ===== -->
+<section class="showcase-grid">
+  <div class="showcase-item">
+    
+    <img class="showcase-svg" src="绣球.jpg" alt="绣球"><div class="showcase-overlay"></div>
+    <div class="zh">绣球</div>
+    <div class="en">Hydrangea</div>
+    <div class="desc-text">一朵就满 · 饱满不单调</div>
+    <span class="tag">客房首选</span>
+  </div>
+  <div class="showcase-item">
+    
+    <img class="showcase-svg" src="向日葵2.jpg" alt="向日葵"><div class="showcase-overlay"></div>
+    <div class="zh">向日葵</div>
+    <div class="en">Sunflower</div>
+    <div class="desc-text">花头亮眼 · 拍照最好看</div>
+    <span class="tag">出片神器</span>
+  </div>
+  <div class="showcase-item">
+    
+    <img class="showcase-svg" src="洋牡丹.jpg" alt="洋牡丹"><div class="showcase-overlay"></div>
+    <div class="zh">洋牡丹</div>
+    <div class="en">Ranunculus</div>
+    <div class="desc-text">温柔有层次 · 冬日限定</div>
+    <span class="tag">季节限定</span>
+  </div>
+  <div class="showcase-item">
+    
+    <img class="showcase-svg" src="多头玫.jpg" alt="多头玫"><div class="showcase-overlay"></div>
+    <div class="zh">多头玫</div>
+    <div class="en">Spray Rose</div>
+    <div class="desc-text">花头多显饱满 · 四季皆宜</div>
+    <span class="tag">百搭之选</span>
+  </div>
+</section>
+
+<!-- ===== 斗南直采 ===== -->
+<section class="section">
+  <div class="section-inner"><div class="split">
+    <div class="illust">
+      <img src="斗南花卉市场.jpg" alt="斗南花卉市场" style="width:100%;max-width:1480px;height:380px;object-fit:cover;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.1);">
+    </div>
+    <div class="split-text">
+      <p class="section-label">供应链</p>
+      <h3>从斗南到你房间，<br>只要一天。</h3>
+      <p>亚洲最大的花市，凌晨五点钟。挑最好的，装车，下午回到西昌。没有中间商，花材成本低于市场40%。</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 私人定制 ===== -->
+<section class="section" style="background:#fdf9f4;">
+  <div class="section-inner">
+    <p style="text-align:center;font-size:16px;letter-spacing:6px;color:#b8956a;text-transform:uppercase;margin-bottom:20px;font-weight:500;">私人定制</p>
+    <h3 class="section-title" style="text-align:center;font-size:28px;color:#5a4e3e;">你的花瓶，你自己选。</h3>
+    <div class="vase-grid">
+      <div class="vase-card">
+        <img class="vase-svg" src="小满.jpg" alt="小满" style="width:100%;max-width:160px;border-radius:8px;object-fit:cover;aspect-ratio:4/5;">
+	        <div class="name">小满</div><div class="desc">温暖 · 日常</div>
+      </div>
+      <div class="vase-card">
+        <img class="vase-svg" src="见山.jpg" alt="见山" style="width:100%;max-width:160px;border-radius:8px;object-fit:cover;aspect-ratio:4/5;">
+	        <div class="name">见山</div><div class="desc">清冷 · 高级</div>
+      </div>
+      <div class="vase-card">
+        <img class="vase-svg" src="初见.jpg" alt="初见" style="width:100%;max-width:160px;border-radius:8px;object-fit:cover;aspect-ratio:4/5;">
+	        <div class="name">初见</div><div class="desc">干净 · 百搭</div>
+      </div>
+      <div class="vase-card">
+        <img class="vase-svg" src="时光.jpg" alt="时光" style="width:100%;max-width:160px;border-radius:8px;object-fit:cover;aspect-ratio:4/5;">
+	        <div class="name">时光</div><div class="desc">文艺 · 复古</div>
+      </div>
+      <div class="vase-card">
+        <img class="vase-svg" src="自在.jpg" alt="自在" style="width:100%;max-width:160px;border-radius:8px;object-fit:cover;aspect-ratio:4/5;">
+	        <div class="name">自在</div><div class="desc">个性 · 有趣</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 服务流程 ===== -->
+<section class="section">
+  <div class="section-inner">
+    <p style="text-align:center;font-size:16px;letter-spacing:6px;color:#b8956a;text-transform:uppercase;margin-bottom:20px;font-weight:500;">酒店定制</p>
+    <h3 class="section-title" style="text-align:center;font-size:28px;color:#5a4e3e;">定时 &nbsp; 换装 &nbsp; 换花 &nbsp; 擦净 &nbsp; 签收</h3>
+    <div class="flow-row">
+      <div class="flow-step"><div class="num">01</div><div class="txt">定时<br>每周二周五</div></div>
+      <div class="flow-step"><div class="num">02</div><div class="txt">换装<br>三层推车出发</div></div>
+      <div class="flow-step"><div class="num">03</div><div class="txt">换花<br>进房换新</div></div>
+      <div class="flow-step"><div class="num">04</div><div class="txt">擦净<br>带走垃圾</div></div>
+      <div class="flow-step"><div class="num">05</div><div class="txt">签收<br>拍照验收</div></div>
+    </div>
+    <div class="price" style="margin-top:60px;">
+      <span class="big">19</span><span class="unit"> 元 / 间 / 次</span>
+      <div style="margin-top:12px;font-size:14px;letter-spacing:1px;font-weight:500;"><span style="color:#b8956a;">每天只要</span> <span style="color:#c0392b;">5.4</span> <span style="color:#b8956a;">元</span></div>
+      <p class="note" style="margin-top:18px;">占房价不到5% · 每周换两次 · 免费试用两周</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 酒店案例 ===== -->
+<section class="section" style="background:#fff;">
+  <div class="section-inner">
+    <p style="text-align:center;font-size:16px;letter-spacing:6px;color:#b8956a;text-transform:uppercase;margin-bottom:20px;font-weight:500;">酒店案例</p>
+    <h3 class="section-title" style="text-align:center;">换花前后，一间房两种气质。</h3>
+    <div class="case-grid">
+      <div class="case-row">
+        <div class="case-pair">
+          <div class="case-label">换花前</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">缺了点颜色</div>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-pair">
+          <div class="case-label">换花后</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">绣球 × 透明直筒瓶</div>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="case-pair">
+          <div class="case-label">换花前</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">缺了点颜色</div>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-pair">
+          <div class="case-label">换花后</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">向日葵 × 矮胖圆口瓶</div>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="case-pair">
+          <div class="case-label">换花前</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">缺了点颜色</div>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-pair">
+          <div class="case-label">换花后</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">洋牡丹 × 高瘦收口瓶</div>
+        </div>
+      </div>
+      <div class="case-row">
+        <div class="case-pair">
+          <div class="case-label">换花前</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">缺了点颜色</div>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-pair">
+          <div class="case-label">换花后</div>
+          <div class="case-img">客房实拍</div>
+          <div class="case-tag">多头玫 × 茶色复古瓶</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 专业装备 ===== -->
+<section class="section" style="background:#fdf9f4;">
+  <div class="section-inner"><div class="split reverse">
+	      <img src="服务车2.jpg" alt="品质服务" style="width:100%;max-width:400px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+    <div class="split-text">
+      <p class="section-label">品质服务</p>
+      <h3>专业换花服务<br>匹配高端酒店格调</h3>
+      <p>三层分箱：上层花材、中层花器，下层垃圾处理。全静音橡胶轮，全程零打扰，透明收纳箱——干净透明一眼看得见。</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<footer class="contact" id="contact">
+  <h2>双花记</h2>
+  <p>酒店客房鲜花服务 · 每周两次上门换花</p>
+  <p class="phone">152 8249 6270 &nbsp; 文子</p>
+  <p style="font-size:12px;color:#b0a390;letter-spacing:1px;margin-top:10px;">四川省西昌市航天大道4号邛海17度2号楼</p>
+</footer>
+
+</body>
+</html>

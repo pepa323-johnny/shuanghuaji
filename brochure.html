@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>双花记 · 宣传画册</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f0eb;color:#2c2418;max-width:500px;margin:0 auto;padding-bottom:40px}
+  .section{padding:35px 25px;background:#fff;border-bottom:1px solid #f0ebe0}
+  .section.cover{background:linear-gradient(160deg,#f2e0d0,#d4a888,#8b5a48);color:#fff;text-align:center;padding:60px 25px}
+  .section.bg-light{background:#fdfaf6}
+  .section.bg-dark{background:linear-gradient(160deg,#5a3520,#3a2112,#1a0a04);color:#fff;text-align:center;padding:50px 25px}
+
+  .cover h1{font-size:48px;font-weight:300;letter-spacing:12px;margin-bottom:12px}
+  .cover .tagline{font-size:15px;letter-spacing:5px;opacity:.85;margin-bottom:8px}
+  .cover .sub{font-size:12px;letter-spacing:3px;opacity:.6}
+
+  .label{font-size:11px;letter-spacing:5px;color:#b8956a;text-transform:uppercase;margin-bottom:15px}
+  h2{font-size:22px;font-weight:300;letter-spacing:3px;margin-bottom:18px;line-height:1.4}
+  h2 .accent{color:#b8956a}
+  p{font-size:14px;color:#7a7060;line-height:1.9;margin-bottom:10px}
+
+  .price-list{margin-top:15px}
+  .price-card{border:1px solid #e8ddd0;border-radius:8px;padding:20px;text-align:center;margin-bottom:12px}
+  .price-card.featured{border-color:#b8956a;background:#fdf9f4;border-width:2px}
+  .price-card .tier{font-size:11px;letter-spacing:3px;color:#b8956a;margin-bottom:6px}
+  .price-card .price{font-size:30px;font-weight:300;color:#2c2418}
+  .price-card .unit{font-size:11px;color:#b0a390}
+  .price-card .flower{font-size:12px;color:#7a7060;margin-top:8px;line-height:1.8}
+
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tag{padding:5px 12px;border-radius:16px;font-size:12px;letter-spacing:1px}
+  .tag.ok{background:#e8f5e9;color:#2e7d32}
+  .tag.no{background:#ffebee;color:#c62828;text-decoration:line-through}
+
+  .case-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .case-pair{flex:1;text-align:center}
+  .case-box{height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;margin-bottom:4px}
+  .case-box.before{background:linear-gradient(135deg,#f0e8dc,#e0d0b8);color:#b8956a}
+  .case-box.after{background:linear-gradient(135deg,#e8f0e8,#c8dcc0);color:#2e7d32}
+  .case-name{font-size:10px;color:#7a7060}
+  .case-arrow{color:#b8956a;font-size:14px}
+
+  .flow-div{display:flex;justify-content:space-between;margin:20px 0;gap:5px}
+  .flow-step{flex:1;text-align:center}
+  .flow-num{font-size:11px;color:#b8956a;letter-spacing:2px}
+  .flow-act{font-size:13px;color:#2c2418;font-weight:500;margin:4px 0}
+  .flow-det{font-size:10px;color:#b0a390}
+
+  .stat-row{display:flex;gap:20px;justify-content:center;margin-top:20px}
+  .stat-item{text-align:center}
+  .stat-num{font-size:28px;font-weight:300;color:#2c2418}
+  .stat-txt{font-size:10px;color:#b0a390}
+
+  .progress{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .progress .dot{width:10px;height:10px;border-radius:50%;background:#b8956a;flex-shrink:0}
+  .progress .line{flex:1;height:2px;background:#ddd0bd}
+  .step-box{flex:1;border:1px solid #e8ddd0;border-radius:8px;padding:16px 12px;text-align:center}
+  .step-box.active{border-color:#b8956a;background:#fdf9f4}
+  .step-box .title{font-size:13px;font-weight:500;color:#2c2418;margin-bottom:4px}
+  .step-box .detail{font-size:11px;color:#7a7060}
+  .step-box .cost{font-size:11px;color:#b8956a;margin-top:4px}
+
+  .contact-info{font-size:14px;color:rgba(255,255,255,.7);letter-spacing:2px;margin-bottom:5px}
+  .footer-tag{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:3px;margin-top:25px}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="section cover">
+  <h1>双花记</h1>
+  <p class="tagline">酒店客房鲜花服务</p>
+  <p class="sub">每周两次 · 斗南直采 · 上门换花</p>
+</div>
+
+<!-- 关于我们 -->
+<div class="section bg-light">
+  <p class="label">关于我们</p>
+  <h2>一对西昌夫妻，<br>每周两次<span class="accent">上门换花</span>。</h2>
+  <p>相伴而行，凌晨出发，目标斗南——只为一束露水鲜花。</p>
+  <p>擦净桌面，修剪花枝，还您动人一角。花来，花到——您无需操心。花插好，门带上，我们安静离开。</p>
+  <p style="font-size:12px;color:#b8956a;margin-top:15px;">专注酒店客房鲜花 · 不做花店零售 · 不受理婚庆宴会</p>
+</div>
+
+<!-- 三档套餐 -->
+<div class="section">
+  <p class="label">三档套餐</p>
+  <h2>丰俭由人，<span class="accent">总有一档适合。</span></h2>
+  <div class="price-list">
+    <div class="price-card">
+      <div class="tier">A · 标准</div>
+      <div class="price">19<span class="unit"> 元/间/次</span></div>
+      <div class="flower">洋桔梗 + 尤加利<br>干净新鲜 · 百搭耐养</div>
+    </div>
+    <div class="price-card featured">
+      <div class="tier">B · 进阶 · 推荐</div>
+      <div class="price">25<span class="unit"> 元/间/次</span></div>
+      <div class="flower">绣球 · 向日葵 · 多头玫 · 郁金香<br>单头玫瑰 · 洋牡丹 · 掌 · 芍药<br><small>八种当季轮换 + 尤加利叶</small></div>
+    </div>
+    <div class="price-card">
+      <div class="tier">C · 轻奢</div>
+      <div class="price">32<span class="unit"> 元/间/次</span></div>
+      <div class="flower">郁金香 · 单头玫瑰 · 芍药 · 绣球 · 掌<br><small>进口级花材 + 定制配叶</small></div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:18px;font-size:12px;color:#b0a390;">全部低致敏花材 · 百合雏菊一律不用 · 每周两次 · 免费试用两周</p>
+</div>
+
+<!-- 安全花材 -->
+<div class="section bg-light">
+  <p class="label">安全花材</p>
+  <h2>全低致敏品种，<br><span class="accent">客人安全第一。</span></h2>
+  <div class="tag-row">
+    <span class="tag ok">✅ 绣球</span><span class="tag ok">✅ 向日葵</span><span class="tag ok">✅ 郁金香</span>
+    <span class="tag ok">✅ 多头玫</span><span class="tag ok">✅ 单头玫瑰</span><span class="tag ok">✅ 洋桔梗</span>
+    <span class="tag ok">✅ 洋牡丹</span><span class="tag ok">✅ 掌</span><span class="tag ok">✅ 芍药</span>
+    <span class="tag ok">✅ 尤加利叶</span>
+    <span class="tag no">❌ 百合</span><span class="tag no">❌ 雏菊</span>
+  </div>
+  <p style="margin-top:18px;font-size:13px;">花粉颗粒大、不易飘散的花材优先。禁用品种一律不采购。合同附件列明全部花材品种。</p>
+</div>
+
+<!-- B套餐案例 = 重点展示 25元 -->
+<div class="section">
+  <p class="label">B 套餐案例 · 25元 · 推荐</p>
+  <h2>八种当季花材<span class="accent"> 轮换</span></h2>
+  <p style="font-size:12px;color:#b0a390;margin-bottom:15px;">每张图 = 换花前 → 换花后 · 真实客房实拍</p>
+
+  <div class="case-row">
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after">换花后</div><div class="case-name">绣球 · 饱满高级</div></div>
+    <div class="case-arrow">→</div>
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#fef8e8,#f8e8a0);color:#e67e22;">换花后</div><div class="case-name">向日葵 · 拍照出片</div></div>
+  </div>
+  <div class="case-row">
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#f8f0f8,#e8d0e8);color:#8e44ad;">换花后</div><div class="case-name">多头玫 · 花头多饱满</div></div>
+    <div class="case-arrow">→</div>
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#fef0f0,#f0d0d0);color:#c0392b;">换花后</div><div class="case-name">郁金香 · 高级感最强</div></div>
+  </div>
+  <div class="case-row">
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#fff0f0,#f0c8c8);color:#c0392b;">换花后</div><div class="case-name">单头玫瑰 · 经典高级</div></div>
+    <div class="case-arrow">→</div>
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#fef8f0,#f8e0c0);color:#e67e22;">换花后</div><div class="case-name">洋牡丹 · 温柔有层次</div></div>
+  </div>
+  <div class="case-row">
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#f0f8f0,#c8e8c8);color:#2e7d32;">换花后</div><div class="case-name">掌 · 现代感强</div></div>
+    <div class="case-arrow">→</div>
+    <div class="case-pair"><div class="case-box before">换花前</div><div class="case-box after" style="background:linear-gradient(135deg,#fef0f8,#f0d0e8);color:#c0392b;">换花后</div><div class="case-name">芍药 · 不输绣球</div></div>
+  </div>
+  <p style="text-align:center;margin-top:12px;font-size:11px;color:#b0a390;">全部低致敏 · 当季轮换 · 全年不重样 · 每次配送自由搭配</p>
+</div>
+
+<!-- 服务流程 -->
+<div class="section bg-light">
+  <p class="label">服务流程</p>
+  <h2>定时 · 换装 · 换花 · 擦净 · <span class="accent">签收</span></h2>
+  <div class="flow-div">
+    <div class="flow-step"><div class="flow-num">01</div><div class="flow-act">定时</div><div class="flow-det">每周二周五</div></div>
+    <div class="flow-step"><div class="flow-num">02</div><div class="flow-act">换装</div><div class="flow-det">推车出发</div></div>
+    <div class="flow-step"><div class="flow-num">03</div><div class="flow-act">换花</div><div class="flow-det">进房换新</div></div>
+    <div class="flow-step"><div class="flow-num">04</div><div class="flow-act">擦净</div><div class="flow-det">带走垃圾</div></div>
+    <div class="flow-step"><div class="flow-num">05</div><div class="flow-act">签收</div><div class="flow-det">拍照验收</div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-num">2min</div><div class="stat-txt">每间房耗时</div></div>
+    <div class="stat-item"><div class="stat-num">5.4元</div><div class="stat-txt">每天每间成本</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-txt">酒店需做动作</div></div>
+  </div>
+</div>
+
+<!-- 供应链 + 装备 -->
+<div class="section">
+  <p class="label">专业装备 + 供应链</p>
+  <h2>斗南<span class="accent">直采</span>，三层<span class="accent">推车</span>。</h2>
+  <p>三层分箱：上层花材、中层花器、下层垃圾。全静音橡胶轮，全程零打扰。透明收纳箱——干净透明，一眼看得见。</p>
+  <p>昆明斗南——亚洲最大鲜切花市场。西昌高铁4小时直达，冷链大巴当天到。花材成本低于市场40%。</p>
+  <div class="tag-row" style="margin-top:15px;">
+    <span class="tag ok">绣球 ¥8-10</span><span class="tag ok">向日葵 ¥7-8</span><span class="tag ok">郁金香 ¥10-12</span>
+  </div>
+</div>
+
+<!-- 合作方式 -->
+<div class="section bg-light">
+  <p class="label">合作方式</p>
+  <h2>免费试用两周 · <span class="accent">不满意随时停</span></h2>
+  <div style="margin-top:20px;">
+    <div class="step-box active"><div class="title">第1-2周 · 免费</div><div class="detail">全客房试用，不收取任何费用</div></div>
+    <div style="text-align:center;color:#ddd0bd;font-size:18px;padding:8px;">↓</div>
+    <div class="step-box"><div class="title">第3-4周 · 半价体验</div><div class="detail">10 元/间 — 继续验证效果</div></div>
+    <div style="text-align:center;color:#ddd0bd;font-size:18px;padding:8px;">↓</div>
+    <div class="step-box"><div class="title">第2个月起 · 正式合作</div><div class="detail">19-32 元/间 — 按所选套餐结算</div></div>
+  </div>
+  <p style="text-align:center;margin-top:18px;font-size:12px;color:#7a7060;">任何阶段觉得不合适，随时叫停，无违约金。</p>
+</div>
+
+<!-- 联系方式 -->
+<div class="section bg-dark">
+  <h1 style="font-size:36px;font-weight:300;letter-spacing:8px;margin-bottom:20px;">双花记</h1>
+  <p class="contact-info">酒店客房鲜花服务</p>
+  <p class="contact-info" style="font-size:16px;margin-top:25px;">152 8249 6270 · 文子</p>
+  <p class="contact-info" style="font-size:12px;margin-top:12px;">四川省西昌市航天大道4号邛海17度2号楼</p>
+  <p class="footer-tag">免费试用两周 · 不满意随时停</p>
+</div>
+
+</body>
+</html>
